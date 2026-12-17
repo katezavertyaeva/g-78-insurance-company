@@ -6,14 +6,18 @@ import { GeminiEmbeddingRequest } from '../types/embedding-request.js';
 import { GeminiEmbeddingResponse } from '../types/embedding-response.js';
 import { HttpsProxyAgent } from 'https-proxy-agent';
 
-
 @Injectable()
 export class GeminiClient {
-  private readonly proxyAgent = new HttpsProxyAgent('http://127.0.0.1:55174');
+  private readonly proxyAgent = new HttpsProxyAgent('http://127.0.0.1:56546');
 
   async generateContent(request: GeminiRequest): Promise<string> {
     const response: AxiosResponse<GeminiResponse> =
-      await axios.post<GeminiResponse>(process.env.GEMINI_URL!, request);
+      await axios.post<GeminiResponse>(process.env.GEMINI_URL!, request, {
+        params: { key: process.env.GEMINI_API_KEY },
+        timeout: 30_000,
+        httpsAgent: this.proxyAgent,
+        proxy: false,
+      });
 
     return response.data.candidates[0].content.parts[0].text;
   }
