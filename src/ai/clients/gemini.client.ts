@@ -8,7 +8,7 @@ import { HttpsProxyAgent } from 'https-proxy-agent';
 
 @Injectable()
 export class GeminiClient {
-  private readonly proxyAgent = new HttpsProxyAgent('http://127.0.0.1:56546');
+  private readonly proxyAgent = new HttpsProxyAgent('http://127.0.0.1:64243');
 
   async generateContent(request: GeminiRequest): Promise<string> {
     const response: AxiosResponse<GeminiResponse> =
